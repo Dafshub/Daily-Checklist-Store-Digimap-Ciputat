@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Daily Checklist | Digimap Street Ciputat Raya</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--text:#eef4ff;--muted:#9aabc3;--blue:#70a7ff;--green:#4bd3a2;--red:#ff7b86;--gold:#f3c96b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#111d30 60%,#101827);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:26px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.brand{display:flex;gap:13px;align-items:center}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#dceaff,#6da5ff);color:#12203a;display:grid;place-items:center;font-weight:900;font-size:18px}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:2px;font-weight:800}.title{font-size:clamp(22px,4vw,32px);font-weight:800;letter-spacing:-.7px}.sub{color:var(--muted);font-size:13px}.clock{color:var(--muted);text-align:right;font-size:13px}.clock strong{display:block;color:var(--text);font-size:19px}
+.card{background:rgba(18,29,48,.94);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 12px 35px #0002}.meta{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}.field label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin:0 0 7px}.field input,.field select,.note{width:100%;background:#0c1627;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;font:inherit;outline:none}.field input:focus,.field select:focus,.note:focus{border-color:var(--blue)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);background:#111d30;color:var(--muted);padding:11px 17px;border-radius:11px;cursor:pointer;font-weight:750}.tab.active{background:#dceaff;color:#10203a;border-color:#dceaff}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}.section-head h2{margin:0;font-size:20px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.pill{background:#20334f;color:#bcd5ff;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+.progress{height:7px;background:#263650;border-radius:9px;overflow:hidden;margin:12px 0 18px}.bar{height:100%;width:0;background:linear-gradient(90deg,#70a7ff,#4bd3a2);transition:width .2s}.progress-label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.group{margin:18px 0}.group h3{font-size:14px;color:#bcd5ff;margin:0 0 9px}.row{display:grid;grid-template-columns:minmax(190px,1.5fr) 145px minmax(180px,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #263650}.row:last-child{border-bottom:0}.item{font-weight:650}.item small{display:block;color:var(--muted);font-weight:400;font-size:11px}.status{background:#0c1627;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px;width:100%}.note{padding:9px 10px;font-size:13px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:800;cursor:pointer}.primary{background:linear-gradient(135deg,#a9cbff,#70a7ff);color:#10203a}.secondary{background:#22334d;color:#dceaff;border:1px solid #344967}.danger{background:#3b2430;color:#ffc2c7;border:1px solid #633943}.btn:disabled{opacity:.55;cursor:wait}.message{margin-top:12px;color:var(--muted);font-size:13px;min-height:20px}.history-list{display:grid;gap:8px}.history-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0d1829}.history-item small{display:block;color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:10px 0}.footer{text-align:center;color:#74869f;font-size:12px;margin-top:24px}
+@media(max-width:720px){.wrap{padding:18px 12px 40px}.top{align-items:flex-start}.clock{font-size:11px}.clock strong{font-size:16px}.meta{grid-template-columns:1fr 1fr}.meta .field:first-child{grid-column:1/-1}.row{grid-template-columns:1fr 125px;gap:8px}.row .note{grid-column:1/-1}.section-head{flex-direction:column}.card{padding:15px}.tab{flex:1;padding:10px 8px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">D</div><div><div class="eyebrow">DIGIMAP STREET CIPUTAT RAYA</div><div class="title">Daily Store Checklist</div><div class="sub">Store readiness • Demo unit • Admin operation</div></div></div>
+ <div class="clock"><span>Waktu perangkat</span><strong id="liveClock">--:--:--</strong><span id="liveDate"></span></div>
+</header>
+
+<section class="card">
+ <div class="meta">
+  <div class="field"><label for="staff">NAMA STAFF</label><select id="staff"><option value="">Pilih staff</option><option>Mahira Nasyita Qibty</option><option>Achmad Khadafi</option><option>Dita Natasya</option><option>Refal Rafandi Siregar</option><option>Bagus Try Sukria</option></select></div>
+  <div class="field"><label for="date">TANGGAL CHECKLIST</label><input id="date" type="date"></div>
+  <div class="field"><label for="time">JAM CHECKLIST</label><input id="time" type="time"></div>
+ </div>
+ <div class="sub" style="margin-top:10px">Pilih nama, tanggal, dan jam sebelum mengisi checklist. Setiap tab dapat disimpan secara terpisah.</div>
+</section>
+
+<nav class="tabs">
+ <button class="tab active" data-tab="demo">01 · Demo Unit</button>
+ <button class="tab" data-tab="store">02 · Store Condition</button>
+ <button class="tab" data-tab="admin">03 · Admin</button>
+</nav>
+
+<main id="content" class="card"></main>
+
+<section class="card">
+ <div class="section-head"><div><h2>Riwayat Checklist</h2><p>Riwayat tersimpan untuk tanggal dan staff yang dipilih.</p></div><span class="pill">Cloud database</span></div>
+ <div class="actions" style="margin-top:0;margin-bottom:14px"><button class="btn secondary" id="refreshHistory">Muat Riwayat</button></div>
+ <div id="history" class="history-list"><div class="empty">Hubungkan database, lalu muat riwayat.</div></div>
+</section>
+<div class="footer">DIGIMAP STREET CIPUTAT RAYA · DAILY STORE CHECKLIST</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Isi dua nilai ini dari Supabase Project Settings > API. */
+const SUPABASE_URL = "ISI_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "ISI_SUPABASE_ANON_PUBLIC_KEY";
+const dbReady = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("ISI_") && !SUPABASE_ANON_KEY.includes("ISI_");
+const db = dbReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const demoUnits = ["iPhone","iPad","MacBook","Apple Watch","iMac"];
+const demoChecks = ["DCOTA","Internet speed minimal 10 Mbps","Updated Version Unit Demo","Charging","Alarm","Battery"];
+const storeItems = [
+"Demo Unit terpasang dengan rapi dan bersih (tidak kotor/tidak ada sidik jari/rambut/tidak defect)",
+"Price ticket tidak kotor/buram","Price ticket sudah benar/sesuai",
+"Apple Pencil terhubung ke device dan diperiksa berkala",
+"Magic Mouse dan Magic Keyboard iMac (baterai & koneksi)",
+"Semua meja demo bersih dan tidak ada kerusakan",
+"Harga unit promo sesuai dengan PL, PT, DC, dan ETP",
+"Easel dan Acrylic A4 sesuai panduan",
+"Lubang AC, rak kaca, kaca depan, dan meja display bersih",
+"Cable security bersih, rapi, dan berfungsi dengan baik",
+"Accessories ter-display rapi dan bersih sesuai guidelines",
+"Tidak ada sarang laba-laba di tembok atau bawah meja",
+"Logo Digimap dan Apple bersih serta semua lampu menyala",
+"Graphic panel bersih dan tidak kotor","Lantai bersih dan tidak ada yang rusak",
+"Semua acrylic bersih; acrylic berjamur diganti",
+"Gudang bersih, tidak ada bekas makanan atau minuman",
+"Meja kasir rapi dan bersih, termasuk acrylic POP",
+"Unit jual di gudang tersusun rapi sesuai rak dan terkunci di lemari/berangkas",
+"Check O2O secara berkala",
+"Cek grooming staff","Open Studio dan Try On sudah dilakukan"
+];
+const adminItems=["BOD","Update Stock","Check Setor Tunai","Daily Briefing","Mading Update","CDA","PCC"];
+let activeTab="demo", currentData={};
+const content=document.getElementById("content");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function nowParts(){const d=new Date();return {date:[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"),time:[String(d.getHours()).padStart(2,"0"),String(d.getMinutes()).padStart(2,"0")].join(":")}}
+function tick(){const d=new Date();document.getElementById("liveClock").textContent=d.toLocaleTimeString("id-ID");document.getElementById("liveDate").textContent=d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+tick();setInterval(tick,1000);
+const init=nowParts();document.getElementById("date").value=init.date;document.getElementById("time").value=init.time;
+function makeRow(key,label,extra=""){const v=currentData[key]||{};return `<div class="row"><div class="item">${esc(label)}${extra?`<small>${esc(extra)}</small>`:""}</div><select class="status" data-status="${esc(key)}"><option value="Belum dicek" ${(!v.status||v.status==="Belum dicek")?"selected":""}>Belum dicek</option><option value="OK" ${v.status==="OK"?"selected":""}>OK</option><option value="Perlu perbaikan" ${v.status==="Perlu perbaikan"?"selected":""}>Perlu perbaikan</option></select><input class="note" data-note="${esc(key)}" placeholder="Keterangan / kendala..." value="${esc(v.note||"")}"></div>`}
+function render(){
+ let body="",title="",desc="";
+ if(activeTab==="demo"){
+  title="Demo Unit Checklist";desc="Periksa seluruh fungsi unit demo. Status dan keterangan diisi untuk setiap pemeriksaan.";
+  demoUnits.forEach((u,i)=>{body+=`<div class="group"><h3>${u}</h3>${demoChecks.map((c,j)=>makeRow(`u${i}_c${j}`,c)).join("")}</div>`});
+ }else if(activeTab==="store"){
+  title="Kelengkapan & Kebersihan Store";desc="Pastikan area penjualan, display, dan kesiapan operasional store terjaga.";
+  body=storeItems.map((x,i)=>makeRow(`s${i}`,`${i+1}. ${x}`,i===19?"Jadwal pengecekan: 10.00, 15.00, dan 19.00": "")).join("");
+  body+=`<div class="group"><h3>Jadwal pemeriksaan O2O</h3>${["10:00","15:00","19:00"].map((t,i)=>makeRow(`o2o_${i}`,`O2O pukul ${t}`)).join("")}</div>`;
+ }else{
+  title="Admin Checklist";desc="Checklist tugas administrasi dan operasional harian.";
+  body=adminItems.map((x,i)=>makeRow(`a${i}`,`${i+1}. ${x}`)).join("");
+ }
+ content.innerHTML=`<div class="section-head"><div><h2>${title}</h2><p>${desc}</p></div><span class="pill" id="countPill">0 / 0 selesai</span></div><div class="progress-label"><span>Progress tab</span><span id="pct">0%</span></div><div class="progress"><div class="bar" id="bar"></div></div>${body}<div class="actions"><button class="btn primary" id="save">Simpan Tab Ini</button><button class="btn secondary" id="clear">Kosongkan Tab</button></div><div class="message" id="msg"></div>`;
+ document.querySelectorAll("[data-status],[data-note]").forEach(el=>el.addEventListener("input",updateProgress));
+ document.getElementById("save").onclick=saveTab;document.getElementById("clear").onclick=clearTab;updateProgress();
+}
+function collect(){const obj={};document.querySelectorAll("[data-status]").forEach(el=>{const k=el.dataset.status;obj[k]={status:el.value,note:document.querySelector(`[data-note="${CSS.escape(k)}"]`)?.value||""}});return obj}
+function updateProgress(){const vals=[...document.querySelectorAll("[data-status]")].map(x=>x.value);const done=vals.filter(x=>x==="OK"||x==="Perlu perbaikan").length;const pct=vals.length?Math.round(done/vals.length*100):0;document.getElementById("countPill").textContent=`${done} / ${vals.length} selesai`;document.getElementById("pct").textContent=pct+"%";document.getElementById("bar").style.width=pct+"%"}
+function say(m){document.getElementById("msg").textContent=m}
+async function saveTab(){
+ const staff=document.getElementById("staff").value,date=document.getElementById("date").value,time=document.getElementById("time").value;
+ if(!staff||!date||!time){say("Lengkapi nama staff, tanggal, dan jam terlebih dahulu.");return}
+ if(!db){say("Database belum dihubungkan. Isi konfigurasi Supabase pada file index.html terlebih dahulu.");return}
+ const btn=document.getElementById("save");btn.disabled=true;say("Menyimpan...");
+ const payload=collect();
+ const {error}=await db.from("daily_checklists").upsert({checklist_date:date,staff_name:staff,tab_key:activeTab,checklist_time:time,payload},{onConflict:"checklist_date,staff_name,tab_key"});
+ btn.disabled=false;
+ if(error){say("Gagal menyimpan: "+error.message);return}
+ currentData=payload;say("Berhasil disimpan ke database untuk tab "+({demo:"Demo Unit",store:"Store Condition",admin:"Admin"}[activeTab])+".");loadHistory();
+}
+function clearTab(){if(!confirm("Kosongkan seluruh isian pada tab ini? Data tersimpan di database tidak akan terhapus."))return;currentData={};render()}
+async function loadHistory(){
+ const box=document.getElementById("history");if(!db){box.innerHTML='<div class="empty">Konfigurasi Supabase belum diisi.</div>';return}
+ box.innerHTML='<div class="empty">Memuat riwayat...</div>';
+ let q=db.from("daily_checklists").select("checklist_date,staff_name,tab_key,checklist_time,updated_at").order("checklist_date",{ascending:false}).order("updated_at",{ascending:false}).limit(30);
+ const {data,error}=await q;
+ if(error){box.innerHTML=`<div class="empty">Gagal memuat riwayat: ${esc(error.message)}</div>`;return}
+ if(!data?.length){box.innerHTML='<div class="empty">Belum ada checklist tersimpan.</div>';return}
+ box.innerHTML=data.map(r=>`<div class="history-item"><div><strong>${esc(r.staff_name)}</strong><small>${esc(r.checklist_date)} · ${esc(r.checklist_time)} · ${({demo:"Demo Unit",store:"Store Condition",admin:"Admin"}[r.tab_key]||r.tab_key)}</small></div><button class="btn secondary" data-load="${esc(r.checklist_date)}|${esc(r.staff_name)}|${esc(r.tab_key)}">Buka</button></div>`).join("");
+ box.querySelectorAll("[data-load]").forEach(b=>b.onclick=()=>openRecord(b.dataset.load));
+}
+async function openRecord(value){const [date,staff,tab]=value.split("|");const {data,error}=await db.from("daily_checklists").select("*").eq("checklist_date",date).eq("staff_name",staff).eq("tab_key",tab).maybeSingle();if(error||!data){alert("Data tidak dapat dibuka.");return}document.getElementById("date").value=date;document.getElementById("staff").value=staff;document.getElementById("time").value=data.checklist_time;activeTab=tab;currentData=data.payload||{};document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));render();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;currentData={};document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.getElementById("refreshHistory").onclick=loadHistory;
+render();loadHistory();
+</script>
+</body></html>
